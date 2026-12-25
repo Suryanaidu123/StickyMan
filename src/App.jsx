@@ -263,9 +263,14 @@ export function App() {
     (result) => {
       setSave((prev) => {
         const outcome = recordBattleResult(prev, result);
-        if (session) persistCurrent(outcome.save);
-        setLastOutcome({ result, ...outcome });
-        return outcome.save;
+        // Merge completed sentence IDs so Web, Windows & Android never repeat them!
+        const nextIds = Array.from(
+          new Set([...(outcome.save.completedSentenceIds || []), ...(result.completedSentenceIds || [])])
+        ).slice(-5000);
+        const withSentences = { ...outcome.save, completedSentenceIds: nextIds };
+        if (session) persistCurrent(withSentences);
+        setLastOutcome({ result, ...outcome, save: withSentences });
+        return withSentences;
       });
       setView('results');
     },
@@ -546,6 +551,7 @@ export function App() {
           mode={selectedMode}
           levelNumber={activeLevel}
           save={save}
+          userId={session?.id || null}
           onToggleMute={toggleMute}
           onBattleEnd={handleBattleEnd}
           onExitHome={() => navigate('home')}

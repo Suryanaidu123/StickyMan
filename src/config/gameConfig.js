@@ -2,7 +2,7 @@
 // Used identically by BOTH the Website and the Windows Desktop Application.
 // Changing balance, version, or release notes here updates both platforms together!
 
-export const APP_VERSION = '2.1.0';
+export const APP_VERSION = '2.2.0';
 export const CONFIG_SCHEMA_VERSION = 1;
 
 // Override via VITE_UPDATE_MANIFEST_URL in .env when hosting on your production domain.
@@ -16,6 +16,18 @@ export function getUpdateManifestUrl() {
 }
 
 export const UPDATE_HISTORY = [
+  {
+    version: '2.2.0',
+    date: '2026-12-25',
+    channel: 'stable',
+    summary: 'Infinite non-repeating 7-tier sentence system synced across Web/Windows/Android + full mobile responsiveness.',
+    highlights: [
+      '128+ handcrafted sentences + multi-template generator across 7 level bands',
+      'Deterministic FNV-1a sentence hashing synced offline & online via Supabase',
+      'Zero duplicate sentences across consecutive battles or platforms',
+      'Dedicated mobile/tablet/landscape responsive polish across every screen',
+    ],
+  },
   {
     version: '2.1.0',
     date: '2026-12-25',

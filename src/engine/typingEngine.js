@@ -8,6 +8,7 @@
 // - Automatically loads the next sentence immediately with zero click or Enter required
 
 import { ContentGenerator } from '../data/wordBanks';
+import { loadSentenceHistory, mergeSentenceHistories, recordSentenceCompleted } from './sentenceHistory';
 
 const ALLOWED_KEY_REGEX = /^[a-zA-Z0-9 ]$/;
 
@@ -19,12 +20,19 @@ export const COMBO_MILESTONES = [
 ];
 
 export class TypingEngine {
-  constructor(tier = 1) {
-    this.generator = new ContentGenerator(tier);
-    this.reset(tier);
+  constructor(tier = 1, userId = null, initialSeenIds = []) {
+    this.userId = userId;
+    this.completedSentenceIds = [];
+    const merged = mergeSentenceHistories(loadSentenceHistory(userId), initialSeenIds);
+    this.generator = new ContentGenerator(tier, merged);
+    this.reset(tier, userId, merged);
   }
 
-  reset(tier = 1) {
+  reset(tier = 1, userId = this.userId, initialSeenIds = []) {
+    this.userId = userId ?? null;
+    this.completedSentenceIds = [];
+    const merged = mergeSentenceHistories(loadSentenceHistory(this.userId), initialSeenIds);
+    this.generator.syncSeenIds(merged);
     this.generator.setConfig(tier);
     this.text = '';
     this.nextPreview = '';
@@ -169,6 +177,11 @@ export class TypingEngine {
       }
 
       this.sentencesCompleted += 1;
+      const sentenceId = this.generator.markCompleted(completedSentence);
+      recordSentenceCompleted(this.userId, completedSentence);
+      if (sentenceId && !this.completedSentenceIds.includes(sentenceId)) {
+        this.completedSentenceIds.push(sentenceId);
+      }
       if (lastWordOk && lastWord.trim().length > 0) {
         this.correctWords += 1;
         this.combo += 1;
@@ -189,6 +202,7 @@ export class TypingEngine {
         type: 'wordComplete',
         word: lastWord || completedSentence,
         sentence: completedSentence,
+        sentenceId,
         sentenceComplete: true,
         combo: this.combo,
         milestone,

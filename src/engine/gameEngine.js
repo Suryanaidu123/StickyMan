@@ -152,7 +152,7 @@ export class GameEngine {
     audioManager.applySettings(settings);
   }
 
-  start({ mode = 'normal', levelNumber = 1, settings = {}, weaponStats = null }) {
+  start({ mode = 'normal', levelNumber = 1, settings = {}, weaponStats = null, userId = null, seenSentenceIds = [] }) {
     this.stop();
     this.applySettings(settings);
     this.weaponStats = weaponStats;
@@ -202,7 +202,7 @@ export class GameEngine {
     }
     this.enemyVisual = this._createEnemyVisual(this.enemyConfig);
     this.enemyAI.configure(this.enemyConfig, this.difficulty);
-    this.typing.reset(this.enemyConfig.typingTier);
+    this.typing.reset(this.enemyConfig.typingTier, userId, seenSentenceIds);
 
     this.camera = { xNorm: 0.5, zoom: 1.0, targetZoom: 1.0 };
     this.timeScale = 1.0;
@@ -911,6 +911,7 @@ export class GameEngine {
       requiredWpm: reqWpm,
       requiredAccuracy: reqAcc,
       requiredChars: reqChars,
+      completedSentenceIds: this.typing.completedSentenceIds || [],
       wpm: stats.wpm,
       accuracy: stats.accuracy,
       errors: stats.errors,

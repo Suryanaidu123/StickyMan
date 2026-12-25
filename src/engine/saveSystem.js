@@ -76,6 +76,7 @@ export function createDefaultSave() {
     claimedMilestones: [],
     dailyChallengesDone: {},
     claimedAchievementIds: [],
+    completedSentenceIds: [], // Persistent unique FNV-1a hashes synced across Web/Windows/Android!
     timeAttackLeaderboard: [],
     history: [],
     tutorialSeen: false,

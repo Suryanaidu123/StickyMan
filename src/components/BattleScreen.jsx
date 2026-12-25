@@ -17,6 +17,7 @@ export function BattleScreen({
   mode,
   levelNumber,
   save,
+  userId = null,
   onToggleMute,
   onBattleEnd,
   onExitHome,
@@ -44,7 +45,14 @@ export function BattleScreen({
     );
     engineRef.current = engine;
     engine.setTransparentBg(use3D);
-    engine.start({ mode, levelNumber, settings: save.settings, weaponStats });
+    engine.start({
+      mode,
+      levelNumber,
+      settings: save.settings,
+      weaponStats,
+      userId,
+      seenSentenceIds: save.completedSentenceIds || [],
+    });
 
     const onResize = () => engine.resize();
     window.addEventListener('resize', onResize);
@@ -212,7 +220,14 @@ export function BattleScreen({
               type="button"
               className="hud-ghost-btn"
               onClick={() =>
-                engineRef.current?.start({ mode, levelNumber, settings: save.settings, weaponStats })
+                engineRef.current?.start({
+                  mode,
+                  levelNumber,
+                  settings: save.settings,
+                  weaponStats,
+                  userId,
+                  seenSentenceIds: save.completedSentenceIds || [],
+                })
               }
               aria-label="Restart"
               title="Restart"

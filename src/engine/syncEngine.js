@@ -126,6 +126,9 @@ export function mergeProgressSafe(local, cloud) {
     dailyChallengesDone[dateKey] = union(dailyChallengesDone[dateKey], list);
   }
 
+  // Merge non-repeating sentence history across Web, Windows & Android (bounded to 5000 unique IDs!)
+  const completedSentenceIds = union(local.completedSentenceIds, cloud.completedSentenceIds).slice(-5000);
+
   // Keep latest settings by updatedAt timestamp
   const localNewer = new Date(local.updatedAt || 0).getTime() >= new Date(cloud.updatedAt || 0).getTime();
 
@@ -159,6 +162,7 @@ export function mergeProgressSafe(local, cloud) {
     claimedMilestones,
     claimedAchievementIds,
     dailyChallengesDone,
+    completedSentenceIds,
     coinHistory,
   };
 }

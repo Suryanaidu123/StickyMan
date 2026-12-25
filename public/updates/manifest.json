@@ -1,16 +1,16 @@
 {
   "appId": "com.suryacore.typingwarrior",
   "productName": "Typing Warrior",
-  "version": "2.1.0",
-  "publishedAt": "2026-12-25T08:41:30.954Z",
+  "version": "2.2.0",
+  "publishedAt": "2026-12-25T09:31:35.303Z",
   "minDesktopRuntime": "2.0.0",
   "entry": "index.html",
-  "totalBytes": 7351355,
-  "fileCount": 8,
+  "totalBytes": 7384821,
+  "fileCount": 14,
   "releaseNotes": "Unified shared system: incremental SHA-256 verified updates, idempotent offline sync queue, centralized gameConfig, and rollback safety.",
   "updateHistory": [
     {
-      "version": "2.1.0",
+      "version": "2.2.0",
       "date": "2026-12-25",
       "summary": "Shared game codebase with incremental OTA updates & authoritative sync."
     },
@@ -22,16 +22,52 @@
   ],
   "files": [
     {
-      "path": "assets/index-Cl2Mndfx.css",
-      "size": 54758,
-      "sha256": "ee1b3245c4ccb514bdcbd2ffeaa8883328b35ac23346c37d38b51149d916459f",
-      "url": "files/assets/index-Cl2Mndfx.css"
+      "path": "assets/esm-C9Cigef0.js",
+      "size": 224,
+      "sha256": "d7962953a836d811a8f178ff38dc1de7623ce86e52e50887dc482c39dc984dec",
+      "url": "files/assets/esm-C9Cigef0.js"
     },
     {
-      "path": "assets/index-CxQNn-Rl.js",
-      "size": 1291267,
-      "sha256": "dd19790985dfc8a2bea2600b0bfdd654402b9f622c5301c4d26228411b5ed667",
-      "url": "files/assets/index-CxQNn-Rl.js"
+      "path": "assets/esm-CgnaGOgk.js",
+      "size": 229,
+      "sha256": "5a1f59d68a5a54f7b50d8adce21f5a7516ee676f746b503ae83cf8c50bd20d27",
+      "url": "files/assets/esm-CgnaGOgk.js"
+    },
+    {
+      "path": "assets/esm-DcN1zLhq.js",
+      "size": 356,
+      "sha256": "2918763322d9fec4552ae03796da56fa1273f7ed9a7043f6eb311a3c4af7ee17",
+      "url": "files/assets/esm-DcN1zLhq.js"
+    },
+    {
+      "path": "assets/esm-UtFiLQ9v.js",
+      "size": 329,
+      "sha256": "cb82d2cb7ce00d041d195723b3ba2a53a14b439f7dd4471ec5b1f860ae819419",
+      "url": "files/assets/esm-UtFiLQ9v.js"
+    },
+    {
+      "path": "assets/index-ButZ9vZc.css",
+      "size": 57244,
+      "sha256": "1028a175703e28a1d0fd7a7f6af5d5cd8b4a1b6898fbada12b34c28413d7aeda",
+      "url": "files/assets/index-ButZ9vZc.css"
+    },
+    {
+      "path": "assets/index-DZ7oiV8b.js",
+      "size": 1320056,
+      "sha256": "9cb8c998a9292b8c7b341076994c0eccac8bbf336ffa24e253436ab2d47237c6",
+      "url": "files/assets/index-DZ7oiV8b.js"
+    },
+    {
+      "path": "assets/web-Bn8McKXV.js",
+      "size": 929,
+      "sha256": "b032fcf87ff93f5ec6be4c139c4cbea95f515e5ef560205b10d004c2fa037495",
+      "url": "files/assets/web-Bn8McKXV.js"
+    },
+    {
+      "path": "assets/web-D1BYEYVV.js",
+      "size": 123,
+      "sha256": "daa0f10b1ca1c76cd7aa5287643cab65ce7a5a7fec208f23792922e13d167c45",
+      "url": "files/assets/web-D1BYEYVV.js"
     },
     {
       "path": "audio/intro-music.wav",
@@ -54,13 +90,13 @@
     {
       "path": "index.html",
       "size": 1002,
-      "sha256": "7cdcd4d8cbf0b3ffb66bb2b7010128b758a33566eeca734cb66a1567cbe2953d",
+      "sha256": "08f64df91d991f37bf013b38a3bccb25494b0b0246c51c7ab85dea888ad10a9d",
       "url": "files/index.html"
     },
     {
       "path": "sw.js",
-      "size": 1570,
-      "sha256": "2a3c937cf736c3c2133f1533a1ab4f873da236a89548c3d1e956c35ffc173211",
+      "size": 1571,
+      "sha256": "ab5502acaf4b0c03f11b9b94528760b656ada604a835a3daea26f8c6aab55b07",
       "url": "files/sw.js"
     },
     {

@@ -263,13 +263,16 @@ export function generateLevel(rawLevelNum = 1) {
   const bossPatterns = ['meteor_rush', 'shadow_flurry', 'spinning_barrage', 'iron_blitz'];
   const bossPattern = isBoss || isLegendary ? bossPatterns[Math.floor((level / 10) % bossPatterns.length)] : null;
 
-  // Typing difficulty tier (maps to 7 sentence complexity levels!)
+  // Exact 7 progressive typing difficulty bands:
+  // L1-5 -> T1 (5-8w), L6-10 -> T2 (8-12w), L11-20 -> T3 (10-15w),
+  // L21-35 -> T4 (12-18w), L36-50 -> T5 (15-22w), L51-100 -> T6 (18-25w), L101+ -> T7 (endless)
   const typingTier =
     level <= 5 ? 1 :
-    level <= 15 ? 2 :
-    level <= 30 ? 3 :
-    level <= 50 ? 4 :
-    level <= 100 ? 5 : 6;
+    level <= 10 ? 2 :
+    level <= 20 ? 3 :
+    level <= 35 ? 4 :
+    level <= 50 ? 5 :
+    level <= 100 ? 6 : 7;
 
   // Arena environment rotates every 2-3 levels (bosses & legendaries get dramatic arenas!)
   const arena = isLegendary
