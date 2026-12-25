@@ -81,16 +81,26 @@ export function DownloadModal({ open, onClose, installerInfo = null }) {
           <strong>System Requirements:</strong> Windows 10 or Windows 11 (64-bit) · 4 GB RAM · 300 MB free disk space.
         </div>
 
-        <div className="dialog-actions" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="dialog-actions" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <button type="button" className="btn btn-ghost" onClick={onClose}>Close</button>
-          <a
-            href={downloadUrl}
-            download="TypingWarrior-Setup.exe"
-            className={`btn btn-primary ${ready ? '' : 'btn-disabled'}`}
-            style={{ textDecoration: 'none' }}
-          >
-            <Download size={16} /> Download .EXE Installer
-          </a>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <a
+              href={`./downloads/TypingWarrior-v${version}-release-signed.apk`}
+              download={`TypingWarrior-v${version}-release-signed.apk`}
+              className="btn btn-ghost"
+              style={{ textDecoration: 'none', borderColor: 'rgba(74,222,128,0.45)', color: '#4ade80' }}
+            >
+              <Download size={15} /> Android APK (10.1 MB)
+            </a>
+            <a
+              href={downloadUrl}
+              download="TypingWarrior-Setup.exe"
+              className={`btn btn-primary ${ready ? '' : 'btn-disabled'}`}
+              style={{ textDecoration: 'none' }}
+            >
+              <Download size={16} /> Windows .EXE
+            </a>
+          </div>
         </div>
       </div>
     </dialog>

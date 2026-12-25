@@ -28,8 +28,8 @@
 | Platform | File | Size | Download |
 | :--- | :--- | ---: | :--- |
 | **Windows (10/11, 64-bit)** | `TypingWarrior-Setup.exe` | `115.81 MB` | [Download Windows Installer](https://github.com/Suryanaidu123/StickyMan/releases/download/v2.2.0/TypingWarrior-Setup.exe) |
-| **Android (Signed Release)** | `TypingWarrior-v2.2.0-release-signed.apk` | `10.12 MB` | [Download Signed APK](https://github.com/Suryanaidu123/StickyMan/releases/download/v2.2.0/TypingWarrior-v2.2.0-release-signed.apk) |
-| **Android (Debug)** | `TypingWarrior-v2.2.0-debug.apk` | `11.32 MB` | [Download Debug APK](https://github.com/Suryanaidu123/StickyMan/releases/download/v2.2.0/TypingWarrior-v2.2.0-debug.apk) |
+| **Android (Signed Release)** | `TypingWarrior-v2.2.0-release-signed.apk` | `10.12 MB` | [Download Signed APK](https://github.com/Suryanaidu123/StickyMan/raw/main/public/downloads/TypingWarrior-v2.2.0-release-signed.apk) |
+| **Android (Debug)** | `TypingWarrior-v2.2.0-debug.apk` | `11.32 MB` | [Download Debug APK](https://github.com/Suryanaidu123/StickyMan/raw/main/public/downloads/TypingWarrior-v2.2.0-debug.apk) |
 | **All Releases** | Release Page (`v2.2.0`) | — | [View GitHub Releases](https://github.com/Suryanaidu123/StickyMan/releases/tag/v2.2.0) |
 
 > **Note:** Binary installers (`.exe` and `.apk`) are published on the [GitHub Releases](https://github.com/Suryanaidu123/StickyMan/releases/tag/v2.2.0) page rather than stored inside Git history.
