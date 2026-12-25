@@ -1,0 +1,73 @@
+{
+  "appId": "com.suryacore.typingwarrior",
+  "productName": "Typing Warrior",
+  "version": "2.1.0",
+  "publishedAt": "2026-12-25T08:41:30.954Z",
+  "minDesktopRuntime": "2.0.0",
+  "entry": "index.html",
+  "totalBytes": 7351355,
+  "fileCount": 8,
+  "releaseNotes": "Unified shared system: incremental SHA-256 verified updates, idempotent offline sync queue, centralized gameConfig, and rollback safety.",
+  "updateHistory": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-25",
+      "summary": "Shared game codebase with incremental OTA updates & authoritative sync."
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-25",
+      "summary": "Reference ninja warrior, nonstop adaptive AI, Hollywood intro soundtrack."
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/index-Cl2Mndfx.css",
+      "size": 54758,
+      "sha256": "ee1b3245c4ccb514bdcbd2ffeaa8883328b35ac23346c37d38b51149d916459f",
+      "url": "files/assets/index-Cl2Mndfx.css"
+    },
+    {
+      "path": "assets/index-CxQNn-Rl.js",
+      "size": 1291267,
+      "sha256": "dd19790985dfc8a2bea2600b0bfdd654402b9f622c5301c4d26228411b5ed667",
+      "url": "files/assets/index-CxQNn-Rl.js"
+    },
+    {
+      "path": "audio/intro-music.wav",
+      "size": 2893000,
+      "sha256": "a4c7dbe3db3bc58a2c3fa9fa627a1584decaf7ec70311b6f5f4f36d705d6faa5",
+      "url": "files/audio/intro-music.wav"
+    },
+    {
+      "path": "audio/intro-sfx.wav",
+      "size": 2893000,
+      "sha256": "c8c9bc4c56710d11118c8742ea8cb910dd6e96c85418cd935e36006e44f2aa4b",
+      "url": "files/audio/intro-sfx.wav"
+    },
+    {
+      "path": "favicon.png",
+      "size": 9391,
+      "sha256": "3218fb6d87465a614de03aa362489a33c363b1bc7d6f5e0e4cfbf62319f4fcfb",
+      "url": "files/favicon.png"
+    },
+    {
+      "path": "index.html",
+      "size": 1002,
+      "sha256": "7cdcd4d8cbf0b3ffb66bb2b7010128b758a33566eeca734cb66a1567cbe2953d",
+      "url": "files/index.html"
+    },
+    {
+      "path": "sw.js",
+      "size": 1570,
+      "sha256": "2a3c937cf736c3c2133f1533a1ab4f873da236a89548c3d1e956c35ffc173211",
+      "url": "files/sw.js"
+    },
+    {
+      "path": "typing-warrior-logo.png",
+      "size": 207367,
+      "sha256": "4358bc2b691f49194374d441cbfbb55edbdaa8e7910e560fc50f30197f9b07ef",
+      "url": "files/typing-warrior-logo.png"
+    }
+  ]
+}

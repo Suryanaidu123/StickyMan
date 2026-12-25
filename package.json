@@ -1,0 +1,71 @@
+{
+  "name": "typing-warrior",
+  "productName": "Typing Warrior",
+  "description": "TYPING WARRIOR — Real-time adaptive stickman typing battle game presented by SURYA CORE.",
+  "author": "SURYA CORE",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "update:publish": "vite build && node scripts/publish-update.mjs",
+    "lint": "oxlint --ignore-pattern public/updates --ignore-pattern public/sw.js",
+    "preview": "vite preview",
+    "desktop:dev": "electron .",
+    "desktop:build": "vite build && node scripts/publish-update.mjs && electron-builder --win nsis",
+    "android:sync": "vite build && npx cap sync android",
+    "android:build:debug": "vite build && npx cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "build": {
+    "appId": "com.suryacore.typingwarrior",
+    "productName": "Typing Warrior",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/downloads/**",
+      "!dist/updates/**",
+      "!**/*.map",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "TypingWarrior-Setup.exe"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.98.0",
+    "vite": "^8.4.5"
+  }
+}
