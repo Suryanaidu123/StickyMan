@@ -21,7 +21,9 @@
 
 ---
 
-## Downloads (`v2.2.0`)
+## Play Online & Downloads (`v2.2.0`)
+
+- **Live Website:** [https://suryanaidu123.github.io/StickyMan/](https://suryanaidu123.github.io/StickyMan/) *(auto-deployed on every push to `main` via GitHub Pages)*
 
 | Platform | File | Size | Download |
 | :--- | :--- | ---: | :--- |

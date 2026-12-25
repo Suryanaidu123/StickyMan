@@ -12,9 +12,15 @@ export function DownloadModal({ open, onClose, installerInfo = null }) {
     else if (!open && d.open) d.close();
   }, [open]);
 
-  const version = installerInfo?.version || '2.1.0';
+  const version = installerInfo?.version || '2.2.0';
   const sizeLabel = installerInfo?.sizeLabel || '115.8 MB';
-  const downloadUrl = installerInfo?.url || './downloads/TypingWarrior-Setup.exe';
+  const isLocalHost =
+    typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+  const downloadUrl =
+    installerInfo?.url ||
+    (isLocalHost
+      ? './downloads/TypingWarrior-Setup.exe'
+      : `https://github.com/Suryanaidu123/StickyMan/releases/download/v${version}/TypingWarrior-Setup.exe`);
   const ready = installerInfo?.ready ?? true;
 
   return (

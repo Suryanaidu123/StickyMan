@@ -1,0 +1,22 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build && node scripts/publish-update.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/((?!updates/|assets/|audio/|sw\\.js|typing-warrior-logo\\.png|favicon\\.png).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/updates/manifest.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}
